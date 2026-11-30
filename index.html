@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aura Glow Store</title>
-<meta name="description" content="Aura Glow Store: bolsos y carteras con envíos en Bogotá. Pide por WhatsApp.">
+<meta name="description" content="Aura Glow Store: maquillaje, cuidado de la piel y accesorios con envíos en Bogotá. Pide por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -58,18 +58,29 @@ nav a:hover{color:var(--rosa)}
 section{padding:64px 0}
 
 /* Productos */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px;max-width:760px;margin:0 auto}
-.card{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(123,45,69,.12);transition:.25s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-6px)}
-.card .pic{background:var(--rosa-fondo);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
-.card .pic img{width:100%;height:100%;object-fit:cover}
-.card .pic svg{width:62%}
-.card .body{padding:20px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-size:1.7rem}
-.card p{font-size:.9rem;color:#7a4a58}
-.price{font-weight:600;font-size:1.3rem;color:var(--cobre);margin:4px 0 10px}
-.card .btn{justify-content:center;margin-top:auto}
-.soon{text-align:center;margin-top:30px;color:var(--rosa);font-weight:500}
+.tools{max-width:1060px;margin:0 auto 10px}
+.search{display:block;width:100%;max-width:420px;margin:0 auto 16px;padding:12px 18px;border:2px solid var(--rosa);border-radius:999px;font:inherit;color:var(--texto);background:#fff;outline:none}
+.search:focus{border-color:var(--vino)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:8px}
+.chip{border:2px solid var(--rosa);background:#fff;color:var(--vino);padding:7px 16px;border-radius:999px;font:inherit;font-size:.85rem;font-weight:500;cursor:pointer;transition:.15s}
+.chip:hover{background:var(--rosa-fondo)}
+.chip.on{background:var(--vino);border-color:var(--vino);color:#fff}
+.nota{max-width:760px;margin:18px auto 30px;background:#fff;border:2px dashed var(--dorado);border-radius:18px;padding:14px 20px;font-size:.88rem;text-align:center}
+.cat{max-width:1060px;margin:34px auto 0}
+.cat h3{font-size:2rem;border-bottom:2px solid var(--rosa-fondo);padding-bottom:4px;margin-bottom:16px}
+.cat h3 small{font-family:'Poppins',sans-serif;font-size:.8rem;color:var(--rosa);font-weight:500;margin-left:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:#fff;border-radius:20px;box-shadow:0 8px 24px rgba(123,45,69,.10);transition:.25s;display:flex;flex-direction:column;padding:18px;border-top:5px solid var(--dorado)}
+.card:hover{transform:translateY(-4px)}
+.card h4{font-family:'Dancing Script',cursive;font-size:1.55rem;color:var(--vino);line-height:1.15;margin-bottom:10px}
+.pr{margin-bottom:12px}
+.pr .lbl{font-size:.72rem;color:#8a5a68;text-transform:uppercase;letter-spacing:.04em}
+.pr .big{font-weight:600;font-size:1.35rem;color:var(--cobre);line-height:1.2}
+.pr .small{font-size:.85rem;color:#7a4a58;margin-top:6px}
+.pr .small b{color:var(--vino)}
+.card .btn{justify-content:center;margin-top:auto;padding:10px 16px;font-size:.88rem}
+.vacio{text-align:center;color:var(--rosa);margin-top:30px;display:none}
+.soon{text-align:center;margin-top:40px;color:var(--rosa);font-weight:500}
 
 /* Cómo comprar */
 .how{background:var(--rosa-fondo)}
@@ -122,7 +133,7 @@ footer{background:#5f2236;color:var(--rosa-fondo);text-align:center;padding:18px
   <div class="wrap">
     <div>
       <h1>Aura Glow Store</h1>
-      <p>Bolsos y carteras con estilo para que brilles con tu propia luz ✨ Pide fácil por WhatsApp y recíbelo en Bogotá.</p>
+      <p>Maquillaje, cuidado de la piel y accesorios para que brilles con tu propia luz ✨ Pide fácil por WhatsApp y recíbelo en Bogotá.</p>
       <div class="cta">
         <a class="btn" href="#productos">Ver productos</a>
         <a class="btn sec" id="waHero" href="#" target="_blank" rel="noopener">Escríbenos</a>
@@ -136,7 +147,13 @@ footer{background:#5f2236;color:var(--rosa-fondo);text-align:center;padding:18px
   <div class="wrap">
     <h2>Nuestros productos</h2>
     <p class="sub">Elige tu favorito y pídelo por WhatsApp</p>
-    <div class="grid" id="lista"></div>
+    <div class="tools">
+      <input class="search" id="buscar" type="search" placeholder="Buscar producto… (ej. gloss, corrector)" aria-label="Buscar producto">
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="nota"><b>¿Cómo leer los precios?</b> El <b>precio con caja</b> es el precio de venta normal (incluye la caja). El <b>precio sin caja</b> aplica si el producto va junto con otros en una misma caja.</div>
+    <div id="lista"></div>
+    <p class="vacio" id="vacio">No encontramos ese producto. Prueba con otra palabra o escríbenos por WhatsApp.</p>
     <p class="soon">💖 Muy pronto más productos. ¡Síguenos en Instagram!</p>
   </div>
 </section>
@@ -187,35 +204,104 @@ footer{background:#5f2236;color:var(--rosa-fondo);text-align:center;padding:18px
 <script>
 /* ================= EDITA AQUÍ ================= */
 var WHATSAPP = "573115193445";   // 57 = Colombia + tu número
+// n = nombre · c = categoría · sin = precio SIN caja · con = precio CON caja
+// Para agregar un producto, copia una línea y cambia los datos.
 var PRODUCTOS = [
-  { id:"bolso",   nombre:"Bolso",   precio:50000, desc:"Bolso con estilo, práctico para todos los días.", foto:"" },
-  { id:"cartera", nombre:"Cartera", precio:60000, desc:"Cartera elegante para llevar todo lo esencial.",  foto:"" }
-  // Para agregar un producto, copia una línea y cambia los datos.
-  // Para poner foto: foto:"bolso.jpg" (sube la imagen junto al archivo)
+  {"n": "Corrector", "c": "Rostro (bases, correctores, polvos)", "sin": 8400, "con": 12500},
+  {"n": "Corrector en barra", "c": "Rostro (bases, correctores, polvos)", "sin": 3400, "con": 7500},
+  {"n": "Corrector Jife", "c": "Rostro (bases, correctores, polvos)", "sin": 7700, "con": 11900},
+  {"n": "Fijador", "c": "Rostro (bases, correctores, polvos)", "sin": 10000, "con": 14200},
+  {"n": "Iluminador Daisy", "c": "Rostro (bases, correctores, polvos)", "sin": 9200, "con": 13400},
+  {"n": "Iluminador Glow", "c": "Rostro (bases, correctores, polvos)", "sin": 8700, "con": 12900},
+  {"n": "Polvos Engol", "c": "Rostro (bases, correctores, polvos)", "sin": 7000, "con": 11200},
+  {"n": "Primer", "c": "Rostro (bases, correctores, polvos)", "sin": 5900, "con": 10000},
+  {"n": "Primer (referencia 2)", "c": "Rostro (bases, correctores, polvos)", "sin": 5000, "con": 9200},
+  {"n": "Muñequera", "c": "Brochas y accesorios", "sin": 6000, "con": 10200},
+  {"n": "Pestañina Body", "c": "Ojos", "sin": 5900, "con": 10000},
+  {"n": "Pestañina Prosa", "c": "Ojos", "sin": 20000, "con": 24200},
+  {"n": "Pestañina transparente", "c": "Ojos", "sin": 4900, "con": 9000},
+  {"n": "Sombra", "c": "Ojos", "sin": 9700, "con": 13900},
+  {"n": "Sombra para ojos 9296", "c": "Ojos", "sin": 11100, "con": 15300},
+  {"n": "Sombra para ojos Y8072D", "c": "Ojos", "sin": 13500, "con": 17600},
+  {"n": "Betún de cejas", "c": "Cejas", "sin": 7900, "con": 12100},
+  {"n": "Brillo labial LC384", "c": "Labios", "sin": 4000, "con": 8200},
+  {"n": "Brillo labial LC440", "c": "Labios", "sin": 4000, "con": 8200},
+  {"n": "Gloss Angel", "c": "Labios", "sin": 4900, "con": 9000},
+  {"n": "Gloss Rimoco", "c": "Labios", "sin": 5900, "con": 10000},
+  {"n": "Gloss satinado", "c": "Labios", "sin": 4900, "con": 9000},
+  {"n": "Labial B0771-2", "c": "Labios", "sin": 4800, "con": 9000},
+  {"n": "Labial Y0171", "c": "Labios", "sin": 4800, "con": 9000},
+  {"n": "Lápiz de labios", "c": "Labios", "sin": 3900, "con": 8000},
+  {"n": "Tinta", "c": "Labios", "sin": 3700, "con": 7900},
+  {"n": "Tinta gelatina", "c": "Labios", "sin": 8700, "con": 12900},
+  {"n": "Colágeno labios / ojos", "c": "Cuidado de la piel", "sin": 1200, "con": 5400},
+  {"n": "Crema de arroz", "c": "Cuidado de la piel", "sin": 10900, "con": 15000},
+  {"n": "Mascarillas de velo", "c": "Cuidado de la piel", "sin": 1700, "con": 5900},
+  {"n": "Puntos negros", "c": "Cuidado de la piel", "sin": 1100, "con": 5300},
+  {"n": "Serum", "c": "Cuidado de la piel", "sin": 8400, "con": 12500},
+  {"n": "Balaca con muñequera", "c": "Brochas y accesorios", "sin": 8700, "con": 12900},
+  {"n": "Beauty blender", "c": "Brochas y accesorios", "sin": 1500, "con": 5600},
+  {"n": "Brocha", "c": "Brochas y accesorios", "sin": 4800, "con": 9000},
+  {"n": "Cepillo colores", "c": "Brochas y accesorios", "sin": 3700, "con": 7800},
+  {"n": "Diadema nube", "c": "Brochas y accesorios", "sin": 7200, "con": 11300},
+  {"n": "Encrespador", "c": "Brochas y accesorios", "sin": 7500, "con": 11700},
+  {"n": "Pomo", "c": "Brochas y accesorios", "sin": 2400, "con": 6600},
+  {"n": "Set de brochas", "c": "Brochas y accesorios", "sin": 7900, "con": 12100},
+  {"n": "Paquete de pañitos", "c": "Otros", "sin": 14200, "con": 18400}
 ];
+var ORDEN = ["Rostro (bases, correctores, polvos)","Ojos","Cejas","Labios","Cuidado de la piel","Brochas y accesorios","Otros"];
 /* ============================================= */
 
 function wa(texto){ return "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(texto); }
 function cop(n){ return "$"+n.toLocaleString("es-CO"); }
+function norm(s){ return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+function corto(c){ return c.split(" (")[0]; }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 
-var SVG = {
-  bolso:'<svg viewBox="0 0 200 200"><path d="M65 80c0-45 70-45 70 0" fill="none" stroke="#7B2D45" stroke-width="9" stroke-linecap="round"/><path d="M42 80h116l12 90c1 8-4 14-12 14H42c-8 0-13-6-12-14z" fill="#C9667A"/><path d="M42 80h116l4 30H38z" fill="#B4546A"/><circle cx="100" cy="112" r="9" fill="#D4A64F"/><path d="M100 90l2.500 6 6 .5-4.500 4 1.500 6-5.500-3.500L94.500 106.500l1.500-6-4.500-4 6-.5z" fill="#fff" opacity=".0"/></svg>',
-  cartera:'<svg viewBox="0 0 200 200"><rect x="22" y="58" width="156" height="110" rx="20" fill="#C9667A"/><path d="M22 90h156v-12a20 20 0 0 0-20-20H42a20 20 0 0 0-20 20z" fill="#B4546A"/><rect x="118" y="104" width="60" height="34" rx="17" fill="#7B2D45"/><circle cx="138" cy="121" r="7" fill="#D4A64F"/><path d="M40 72h120" stroke="#fff" stroke-width="2" stroke-dasharray="5 6" opacity=".6"/></svg>'
-};
+var cats = ORDEN.filter(function(c){ return PRODUCTOS.some(function(p){return p.c===c;}); });
+PRODUCTOS.forEach(function(p){ if(cats.indexOf(p.c)<0) cats.push(p.c); });
+var activa = "todos", q = "";
 
-var lista = document.getElementById("lista");
-PRODUCTOS.forEach(function(p){
-  var pic = p.foto ? '<img src="'+p.foto+'" alt="'+p.nombre+'">' : (SVG[p.id] || SVG.bolso);
-  var msg = "Hola Aura Glow ✨ Quiero pedir: "+p.nombre+" ("+cop(p.precio)+"). ¿Está disponible?";
-  var d = document.createElement("article");
-  d.className = "card";
-  d.innerHTML = '<div class="pic">'+pic+'</div><div class="body"><h3>'+p.nombre+'</h3><p>'+p.desc+'</p><div class="price">'+cop(p.precio)+'</div><a class="btn" target="_blank" rel="noopener" href="'+wa(msg)+'">Pedir por WhatsApp</a></div>';
-  lista.appendChild(d);
+function chips(){
+  var h = '<button class="chip'+(activa==="todos"?' on':'')+'" data-c="todos">Todos ('+PRODUCTOS.length+')</button>';
+  cats.forEach(function(c){
+    var n = PRODUCTOS.filter(function(p){return p.c===c;}).length;
+    h += '<button class="chip'+(activa===c?' on':'')+'" data-c="'+esc(c)+'">'+esc(corto(c))+' ('+n+')</button>';
+  });
+  document.getElementById("chips").innerHTML = h;
+}
+
+function pintar(){
+  var cont = document.getElementById("lista"), html = "", total = 0;
+  cats.forEach(function(c){
+    if(activa!=="todos" && activa!==c) return;
+    var ps = PRODUCTOS.filter(function(p){ return p.c===c && (q==="" || norm(p.n).indexOf(q)>=0); });
+    if(!ps.length) return;
+    total += ps.length;
+    html += '<div class="cat"><h3>'+esc(corto(c))+'<small>'+ps.length+(ps.length===1?' producto':' productos')+'</small></h3><div class="grid">';
+    ps.forEach(function(p){
+      var msg = "Hola Aura Glow ✨ Quiero pedir: "+p.n+" ("+cop(p.con)+" con caja). ¿Está disponible?";
+      html += '<article class="card"><h4>'+esc(p.n)+'</h4>'+
+        '<div class="pr"><div class="lbl">Precio con caja</div><div class="big">'+cop(p.con)+'</div>'+
+        '<div class="small">Sin caja: <b>'+cop(p.sin)+'</b></div></div>'+
+        '<a class="btn" target="_blank" rel="noopener" href="'+wa(msg)+'">Pedir por WhatsApp</a></article>';
+    });
+    html += '</div></div>';
+  });
+  cont.innerHTML = html;
+  document.getElementById("vacio").style.display = total ? "none" : "block";
+}
+
+document.getElementById("chips").addEventListener("click", function(e){
+  var b = e.target.closest(".chip"); if(!b) return;
+  activa = b.getAttribute("data-c"); chips(); pintar();
 });
+document.getElementById("buscar").addEventListener("input", function(e){ q = norm(e.target.value.trim()); pintar(); });
 
 var hola = wa("Hola Aura Glow ✨ Quisiera más información de sus productos.");
 ["waHero","waContact","waFloat"].forEach(function(i){ document.getElementById(i).href = hola; });
 document.getElementById("anio").textContent = new Date().getFullYear();
+chips(); pintar();
 </script>
 </body>
 </html>
